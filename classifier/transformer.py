@@ -29,7 +29,7 @@ class TextTransformer(BaseEstimator, TransformerMixin):
         sentences = [self.ProcessText(text=x) for x in X]
         
         if self.model_base == 'w2v': 
-            model = Phow2vVectorizer(model_config=r"M:\Python\symptom_disease\utils\word2vec_vi_words_300dims.txt")
+            model = Phow2vVectorizer(model_config=r"")
             transformed_X = np.vstack([
                 model.transform(sentence=sentence, 
                                 vncore=self.vncore, 
@@ -136,13 +136,13 @@ class TextTransformer(BaseEstimator, TransformerMixin):
 # Vectorizer
 try:
     SEGMENTOR = py_vncorenlp.VnCoreNLP(
-                    save_dir=r"M:\Python\symptom_disease\utils\vncorenlp",
+                    save_dir=r"",
                     annotators=['wseg'],
                     max_heap_size="-Xmx500m"
                 )
 except ValueError:pass
 
-os.chdir(r"M:\Python\symptom_disease")
+os.chdir(r"")
 
 class PhobertVectorizer():
     _vncore_segmentor = SEGMENTOR
@@ -157,7 +157,7 @@ class PhobertVectorizer():
         if (segmentor is None):
             if (self._vncore_segmentor is None):
                 self._vncore_segmentor = py_vncorenlp.VnCoreNLP(
-                    save_dir=r"M:\Python\symptom_disease\utils\vncorenlp",
+                    save_dir=r"",
                     annotators=['wseg'],
                     max_heap_size="-Xmx500m")
                 
@@ -278,7 +278,7 @@ class Phow2vVectorizer():
         if (segmentor is None):
             if (self._vncore_segmentor is None):
                 self._vncore_segmentor = py_vncorenlp.VnCoreNLP(
-                    save_dir=r"M:\Python\symptom_disease\utils\vncorenlp",
+                    save_dir=r"",
                     annotators=['wseg'],
                     max_heap_size="-Xmx500m")
                 

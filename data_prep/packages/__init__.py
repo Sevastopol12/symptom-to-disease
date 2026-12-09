@@ -33,7 +33,7 @@ headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36"
 }
 
-driver = webdriver.Chrome(service=Service(r"M:\\ChromeDriver\\chromedriver-win64\\chromedriver.exe"))
+driver = webdriver.Chrome(service=Service(r""))
 clientAI = genai.Client(api_key=r"AIzaSyDlq9dQMa74-LGoh3uwuOaCCQjF_nFmM2I")
 
 def AIGenerate(content):
