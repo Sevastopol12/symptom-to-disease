@@ -1,0 +1,23 @@
+[project]
+name = "symptom-to-disease"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Sevastopol12", email = "chkalov253@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "bs4>=0.0.2",
+    "optuna>=5.1.0",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.9.1",
+    "selenium>=4.54.0",
+]
+
+[project.scripts]
+symptom-to-disease = "symptom_to_disease:main"
+
+[build-system]
+requires = ["uv_build>=0.12.24,<0.13.0"]
+build-backend = "uv_build"
